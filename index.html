@@ -3,126 +3,557 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ensilados Santa Cruz</title>
-    <link rel="icon" type="image/x-icon" href="logo.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ensilados Santa Cruz | Enlaces y contacto</title>
+    <meta name="description"
+        content="Ensilados Santa Cruz: forraje de alta calidad para tu ganado. Escríbenos por WhatsApp, visita nuestra web y síguenos en Instagram, TikTok y Facebook.">
+    <meta name="theme-color" content="#162210">
+    <link rel="canonical" href="https://redesescz.cerice360.com/">
+
+    <!-- Open Graph / compartir -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_BO">
+    <meta property="og:site_name" content="Ensilados Santa Cruz">
+    <meta property="og:title" content="Ensilados Santa Cruz | Pequeñas Granjas, Grandes Ideas">
+    <meta property="og:description"
+        content="Forraje de alta calidad para tu ganado. WhatsApp, web oficial y redes sociales en un solo lugar.">
+    <meta property="og:url" content="https://redesescz.cerice360.com/">
+    <meta property="og:image" content="https://redesescz.cerice360.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de Ensilados Santa Cruz con el eslogan Pequeñas Granjas, Grandes Ideas">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Iconos -->
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Tipografía (Montserrat: la misma familia del logotipo y el eslogan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;1,300;1,800&amp;display=swap"
+        rel="stylesheet">
+    <link rel="preload" as="image" href="fondo.webp" type="image/webp">
+
     <style>
-        * {
+        :root {
+            --ink: #162210;          /* verde casi negro de la web oficial */
+            --ink-deep: #0d160a;
+            --lime: #5bec13;         /* verde primario de la web oficial */
+            --lime-soft: #b9f79a;
+            --cream: #f6f8f6;
+            --text: #ffffff;
+            --text-soft: #dbe7d6;
+            --card: rgba(13, 22, 10, 0.58);
+            --card-hover: rgba(13, 22, 10, 0.74);
+            --line: rgba(255, 255, 255, 0.18);
+            --radius: 18px;
+        }
+
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            -webkit-text-size-adjust: 100%;
+            background: var(--ink);
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-image: url('fondo.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+            font-weight: 500;
+            color: var(--text);
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            color: white;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Fondo: foto del cultivo (webp liviano) + velo verde oscuro para legibilidad */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(120% 60% at 50% 0%, rgba(91, 236, 19, 0.10), transparent 60%),
+                linear-gradient(180deg, rgba(22, 34, 16, 0.50) 0%, rgba(22, 34, 16, 0.74) 45%, rgba(13, 22, 10, 0.92) 100%),
+                url('fondo.webp') center / cover no-repeat,
+                var(--ink);
+        }
+
+        .page {
+            width: 100%;
+            max-width: 460px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: max(28px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+        }
+
+        /* ---------- Cabecera ---------- */
+        .brand {
             text-align: center;
+            padding: 8px 0 26px;
         }
 
-        .container {
-            width: 100%;
-            max-width: 400px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .header {
-            margin-bottom: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .logo {
-            max-width: 250px;
-            height: auto;
-            margin-bottom: 15px;
-        }
-
-        .slogan {
-            max-width: 300px;
+        .brand__logo {
+            width: 216px;
+            max-width: 68%;
             height: auto;
         }
 
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            width: 100%;
-            justify-items: center;
+        .brand__slogan {
+            margin-top: 18px;
+            font-size: clamp(1.5rem, 7.2vw, 1.9rem);
+            line-height: 1.08;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            text-wrap: balance;
         }
 
-        .link-item {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            overflow: hidden;
-            transition: transform 0.2s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        .brand__slogan strong {
             display: block;
-            /* Ensure anchor behaves like a block for the image */
+            font-weight: 800;
         }
 
-        .link-item:hover {
-            transform: scale(1.1);
+        .brand__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(91, 236, 19, 0.38);
+            background: rgba(91, 236, 19, 0.12);
+            color: var(--lime-soft);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
         }
 
-        .link-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .brand__tag::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lime);
+            flex: none;
         }
 
-        /* Fallback if images fail to load */
-        .link-item {
-            background-color: rgba(255, 255, 255, 0.2);
+        /* ---------- Enlaces ---------- */
+        .links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .links__title {
+            margin: 22px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+
+        .links__title::before,
+        .links__title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 68px;
+            padding: 10px 16px 10px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            background: var(--card);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: var(--text);
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .link__icon {
+            flex: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+        }
+
+        .link__text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: left;
+        }
+
+        .link__name {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .link__detail {
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--text-soft);
+            overflow-wrap: anywhere;
+        }
+
+        .link__arrow {
+            flex: none;
+            width: 20px;
+            height: 20px;
+            opacity: 0.75;
+            transition: transform 0.18s ease, opacity 0.18s ease;
+        }
+
+        .link:hover {
+            background: var(--card-hover);
+            border-color: rgba(91, 236, 19, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .link:hover .link__arrow {
+            transform: translateX(3px);
+            opacity: 1;
+        }
+
+        .link:active {
+            transform: scale(0.98);
+        }
+
+        .link:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        /* Acción principal: WhatsApp */
+        .link--primary {
+            min-height: 76px;
+            background: var(--lime);
+            border-color: var(--lime);
+            color: var(--ink);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            box-shadow: 0 10px 28px rgba(91, 236, 19, 0.28);
+        }
+
+        .link--primary .link__name {
+            font-size: clamp(0.98rem, 4.4vw, 1.08rem);
+            white-space: nowrap;
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .link--primary .link__detail {
+            color: #1f3414;
+            font-weight: 600;
+        }
+
+        .link--primary .link__icon {
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .link--primary:hover {
+            background: #6ff52c;
+            border-color: #6ff52c;
+            box-shadow: 0 14px 32px rgba(91, 236, 19, 0.38);
+        }
+
+        /* Acción secundaria: web oficial */
+        .link--web {
+            background: var(--cream);
+            border-color: var(--cream);
+            color: var(--ink);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        .link--web .link__detail {
+            color: #33472b;
+            font-weight: 600;
+        }
+
+        .link--web:hover {
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* ---------- Pie ---------- */
+        .footer {
+            margin-top: auto;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.78rem;
+            line-height: 1.6;
+            color: var(--text-soft);
+        }
+
+        .footer strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        /* ---------- Pantallas pequeñas / grandes ---------- */
+        @media (max-height: 660px) {
+            .brand {
+                padding-bottom: 18px;
+            }
+
+            .brand__logo {
+                width: 184px;
+            }
+
+            .brand__slogan {
+                margin-top: 12px;
+                font-size: 1.4rem;
+            }
+
+            .brand__tag {
+                margin-top: 12px;
+            }
+
+            .links {
+                gap: 10px;
+            }
+
+            .links__title {
+                margin: 16px 0 10px;
+            }
+
+            .link {
+                min-height: 62px;
+            }
+
+            .link--primary {
+                min-height: 68px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                justify-content: center;
+            }
+
+            .page {
+                flex: none;
+                max-width: 480px;
+                margin: 40px 0;
+                padding: 40px 32px 28px;
+                border-radius: 32px;
+                border: 1px solid var(--line);
+                background: rgba(13, 22, 10, 0.5);
+                -webkit-backdrop-filter: blur(14px);
+                backdrop-filter: blur(14px);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+            }
+
+            .brand__slogan {
+                font-size: 2rem;
+            }
+        }
+
+        /* ---------- Microanimaciones (solo si el usuario no pidió reducir movimiento) ---------- */
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal {
+                animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+                animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+            }
+
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(14px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .link,
+            .link__arrow {
+                transition: none;
+            }
+
+            .link:hover,
+            .link:active {
+                transform: none;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <div class="header">
-            <img src="LOGO.png" alt="Ensilados Santa Cruz" class="logo">
-            <img src="slogans.png" alt="Pequeñas Granjas, Grandes Ideas" class="slogan">
-        </div>
+    <main class="page">
+        <header class="brand">
+            <h1 class="reveal" style="--i:0">
+                <img src="LOGO.png" alt="Ensilados Santa Cruz" class="brand__logo" width="273" height="88">
+            </h1>
+            <!-- Eslogan como texto real (antes era la imagen slogans.png) -->
+            <p class="brand__slogan reveal" style="--i:1">Pequeñas Granjas, <strong>Grandes Ideas.</strong></p>
+            <p class="brand__tag reveal" style="--i:2">Forraje de alta calidad para tu ganado</p>
+        </header>
 
-        <div class="links-grid">
-            <a href="https://www.instagram.com/ensilados.scz/" class="link-item" aria-label="Instagram">
-                <img src="instagram.png" alt="Instagram">
-            </a>
-            <a href="https://www.tiktok.com/@ensiladossantacruz?_r=1&_t=ZM-91NpQtClVTY" class="link-item"
-                aria-label="TikTok">
-                <img src="tiktok.png" alt="TikTok">
-            </a>
-            <a href="#" class="link-item" aria-label="YouTube">
-                <img src="youtube.png" alt="YouTube">
-            </a>
-            <a href="https://ensiladossantacruz.com/" class="link-item" aria-label="Website">
-                <img src="WEB.png" alt="Website">
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=100094355722930" class="link-item" aria-label="Facebook">
-                <img src="facebook.png" alt="Facebook">
-            </a>
-            <a href="https://api.whatsapp.com/send/?phone=59162223121&text&type=phone_number&app_absent=0"
-                class="link-item" aria-label="WhatsApp">
-                <img src="WSP.png" alt="WhatsApp">
-            </a>
-        </div>
-    </div>
+        <nav aria-label="Contacto y redes sociales">
+            <ul class="links">
+                <li class="reveal" style="--i:3">
+                    <a class="link link--primary" href="https://wa.me/59162223121" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link__icon" src="WSP.png" alt="" width="50" height="50">
+                        <span class="link__text">
+                            <span class="link__name">Escríbenos por WhatsApp</span>
+                            <span class="link__detail">Cotiza y haz tu pedido <span class="nowrap">+591 62223121</span></span>
+                        </span>
+                        <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </li>
+                <li class="reveal" style="--i:4">
+                    <a class="link link--web" href="https://ensiladossantacruz.com/" target="_blank" rel="noopener">
+                        <img class="link__icon" src="WEB.png" alt="" width="46" height="46">
+                        <span class="link__text">
+                            <span class="link__name">Sitio web oficial</span>
+                            <span class="link__detail">ensiladossantacruz.com</span>
+                        </span>
+                        <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </li>
+            </ul>
 
+            <h2 class="links__title reveal" style="--i:5">Síguenos</h2>
+
+            <ul class="links">
+                <li class="reveal" style="--i:6">
+                    <a class="link" href="https://www.instagram.com/ensilados.scz/" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link__icon" src="instagram.png" alt="" width="46" height="46">
+                        <span class="link__text">
+                            <span class="link__name">Instagram</span>
+                            <span class="link__detail">@ensilados.scz</span>
+                        </span>
+                        <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </li>
+                <li class="reveal" style="--i:7">
+                    <a class="link" href="https://www.tiktok.com/@ensiladossantacruz" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link__icon" src="tiktok.png" alt="" width="46" height="46">
+                        <span class="link__text">
+                            <span class="link__name">TikTok</span>
+                            <span class="link__detail">@ensiladossantacruz</span>
+                        </span>
+                        <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </li>
+                <li class="reveal" style="--i:8">
+                    <a class="link" href="https://www.facebook.com/profile.php?id=100094355722930" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link__icon" src="facebook.png" alt="" width="46" height="46">
+                        <span class="link__text">
+                            <span class="link__name">Facebook</span>
+                            <span class="link__detail">Ensilados Santa Cruz</span>
+                        </span>
+                        <svg class="link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </li>
+                <!--
+                    YOUTUBE (pendiente): el enlace anterior apuntaba a "#" y no hay URL de canal
+                    en los repos de la marca (web-ensilados / vcard-ensilados). Cuando exista el canal,
+                    descomentar este bloque y reemplazar URL_DEL_CANAL por la dirección real.
+
+                <li class="reveal" style="--i:9">
+                    <a class="link" href="URL_DEL_CANAL" target="_blank" rel="noopener noreferrer">
+                        <img class="link__icon" src="youtube.png" alt="" width="46" height="46">
+                        <span class="link__text">
+                            <span class="link__name">YouTube</span>
+                            <span class="link__detail">Videos del campo</span>
+                        </span>
+                    </a>
+                </li>
+                -->
+            </ul>
+        </nav>
+
+        <footer class="footer reveal" style="--i:9">
+            <p>&copy; <span id="year">2026</span> <strong>Ensilados Santa Cruz SRL</strong></p>
+            <p>Santa Cruz, Bolivia</p>
+        </footer>
+    </main>
+
+    <script>
+        // Mantiene el año del pie al día (el HTML ya trae un valor por defecto).
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
 
 </html>
