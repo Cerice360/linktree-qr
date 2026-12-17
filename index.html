@@ -5,7 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ensilados Santa Cruz</title>
-    <link rel="icon" type="image/x-icon" href="logo.ico">
+    <meta name="description" content="Enlaces oficiales de Ensilados Santa Cruz: Instagram, TikTok, Facebook, sitio web y WhatsApp. Pequeñas granjas, grandes ideas.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ensilados Santa Cruz">
+    <meta property="og:description" content="Enlaces oficiales de Ensilados Santa Cruz: Instagram, TikTok, Facebook, sitio web y WhatsApp. Pequeñas granjas, grandes ideas.">
+    <meta property="og:locale" content="es_BO">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#1f5a2c">
+    <link rel="icon" type="image/png" href="LOGO.png">
     <style>
         * {
             margin: 0;
@@ -56,37 +63,51 @@
         }
 
         .links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px 28px;
             width: 100%;
-            justify-items: center;
         }
 
         .link-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 90px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+        .link-item .icono {
             width: 80px;
             height: 80px;
             border-radius: 50%;
             overflow: hidden;
-            transition: transform 0.2s ease;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            display: block;
-            /* Ensure anchor behaves like a block for the image */
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease;
         }
-
-        .link-item:hover {
+        .link-item:hover .icono,
+        .link-item:focus-visible .icono {
             transform: scale(1.1);
         }
-
+        .link-item:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+            border-radius: 12px;
+        }
         .link-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
-
-        /* Fallback if images fail to load */
-        .link-item {
-            background-color: rgba(255, 255, 255, 0.2);
+        @media (prefers-reduced-motion: reduce) {
+            .link-item .icono { transition: none; }
         }
     </style>
 </head>
@@ -101,24 +122,26 @@
 
         <div class="links-grid">
             <a href="https://www.instagram.com/ensilados.scz/" class="link-item" aria-label="Instagram">
-                <img src="instagram.png" alt="Instagram">
+                <span class="icono"><img src="instagram.png" alt="" width="80" height="80"></span>
+                <span class="nombre">Instagram</span>
             </a>
             <a href="https://www.tiktok.com/@ensiladossantacruz?_r=1&_t=ZM-91NpQtClVTY" class="link-item"
                 aria-label="TikTok">
-                <img src="tiktok.png" alt="TikTok">
+                <span class="icono"><img src="tiktok.png" alt="" width="80" height="80"></span>
+                <span class="nombre">TikTok</span>
             </a>
-            <a href="#" class="link-item" aria-label="YouTube">
-                <img src="youtube.png" alt="YouTube">
-            </a>
-            <a href="https://ensiladossantacruz.com/" class="link-item" aria-label="Website">
-                <img src="WEB.png" alt="Website">
+            <a href="https://ensiladossantacruz.com/" class="link-item" aria-label="Sitio web">
+                <span class="icono"><img src="WEB.png" alt="" width="80" height="80"></span>
+                <span class="nombre">Sitio web</span>
             </a>
             <a href="https://www.facebook.com/profile.php?id=100094355722930" class="link-item" aria-label="Facebook">
-                <img src="facebook.png" alt="Facebook">
+                <span class="icono"><img src="facebook.png" alt="" width="80" height="80"></span>
+                <span class="nombre">Facebook</span>
             </a>
             <a href="https://api.whatsapp.com/send/?phone=59162223121&text&type=phone_number&app_absent=0"
                 class="link-item" aria-label="WhatsApp">
-                <img src="WSP.png" alt="WhatsApp">
+                <span class="icono"><img src="WSP.png" alt="" width="80" height="80"></span>
+                <span class="nombre">WhatsApp</span>
             </a>
         </div>
     </div>
